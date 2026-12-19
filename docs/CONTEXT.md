@@ -88,7 +88,7 @@ Ordene repoet bruker, med betydningen de har her. Står et ord ikke her, har det
 - **Forespurt og bekreftet modell** — `modell_forespurt` er ID-en kjøreren ba om; `modell_id` er ID-en tjenesten bekreftet, ellers «ikke bekreftet». De føres alltid hver for seg.
 - **Innsats** — nivået kjøreplanen fester per klient: `--effort` i Claude Code og `model_reasoning_effort` i Codex.
 - **Intervjumodus** — fjernet. Var `run.py innganger --klient codex --ekte --intervju` i `docs/decisions/0011-festet-modell-og-verktoykilder.md`. Kjøreren avviser flagget før noen klient startes, og lagrede poster merket `intervjumodus` teller aldri i KPI-en (`docs/decisions/0012-codex-innganger-med-simulerte-svar.md`).
-- **Simulerte svar** — merkingen på hver fremvisning av oppstarter mot svarstuben. `run.py innganger` uten `--ekte` skriver den selv i terminalen, med «ingen modellkontakt». Til intervjuet vises Codex-inngangene bare slik: alle ni kalles eksplisitt med `$lbs-ROLLE`, uten fagdata og uten modellkontakt. Teller aldri i KPI-en.
+- **Simulerte svar** — merkingen på hver fremvisning av oppstarter mot svarstuben. `run.py innganger` uten `--ekte` skriver den selv i terminalen, med «ingen modellkontakt». Alle ni Codex-inngangene kalles eksplisitt med `$lbs-ROLLE`, uten fagdata og uten modellkontakt. Teller aldri i KPI-en.
 - **Verktøykilder** — Codex gir modellen verktøy i forespørselens felt `tools` og i innspill av typen `additional_tools`. Begge må være tomme.
 - **Testrekkefølge** — rekkefølgen en plan eksplisitt oppgir med «A før B» eller «B etter A». Nevnt rekkefølge alene gir ingen.
 - **KPI-en agentprover_bestatt** — unike beståtte av de 36 ekte Claude-prøvene fra én versjonsfestet kjøring. Svarstubens svar og Codex-poster teller ikke.

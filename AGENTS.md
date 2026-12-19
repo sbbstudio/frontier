@@ -24,8 +24,8 @@ Hver rolle har `agents/<slug>/rolle.md` med identitet, grenser, arbeidsmåter og
 
 Nye filer legges i mappene under. Er du usikker på mappen, spør, og legg ikke fila i roten i mellomtiden.
 
-- `docs/` — `docs/systemkart.svg` viser Frontier-saken med A1. `docs/intervjuversjon.md` bevarer oppsett, krav og historiske bevis. `docs/CONTEXT.md` er ordlisten. `docs/sporbarhet.md` knytter rolle, arbeidsmåte, SOP og prøve, og skiller teknisk kontroll, reell agentprøve og fagdom. `docs/decisions/` har de nummererte valgene med dato, alternativer, begrunnelse, konsekvens og kilde, og en oversikt i `docs/decisions/README.md`.
-- `.github/` — to workflows som kjører på hver PR med bare lesetilgang, tidsgrense og uten hemmeligheter: `workflows/grunnfiler.yml` kaller grunnfilsjekken (`docs/decisions/0008-grunnfilsjekk-som-modul.md`), og `workflows/kontroller.yml` kjører prøvene, lint og fitness (`docs/decisions/0009-kodekrav-i-ci.md`). Ingen av dem er påkrevd for merge.
+- `docs/` — `docs/systemkart.svg` viser Frontier-saken med A1. `docs/provekrav.md` skiller lokale kontroller fra private agentprøver. `docs/CONTEXT.md` er ordlisten. `docs/sporbarhet.md` knytter rolle, arbeidsmåte, SOP og prøve, og skiller teknisk kontroll, reell agentprøve og fagdom. `docs/decisions/` har de nummererte valgene med dato, alternativer, begrunnelse, konsekvens og kilde, og en oversikt i `docs/decisions/README.md`.
+- `.github/` — to workflows som kjører på hver PR med bare lesetilgang, tidsgrense og uten hemmeligheter: `workflows/grunnfiler.yml` kaller grunnfilsjekken (`docs/decisions/0008-grunnfilsjekk-som-modul.md`), og `workflows/kontroller.yml` kjører Frontier-testene i scripts/tests/ (`docs/decisions/0009-kodekrav-i-ci.md`). Ingen av dem er påkrevd for merge.
 - `agents/` — én mappe per rolle med `rolle.md` (identitet, grenser, arbeidsmåter og SOP-register) og README. `agents/_shared/` har den delte konteksten, de bindende reglene og de to lukkede listene for jobbtype og metode.
 - `.claude/commands/` — én Claude Code-kommando per rolle, `lbs-<rolle>.md`.
 - `.agents/skills/` — én Codex-skill per rolle, `lbs-<rolle>/SKILL.md`.
@@ -50,7 +50,7 @@ Nye filer legges i mappene under. Er du usikker på mappen, spør, og legg ikke 
 - «Fortsett siste prosjekt» følger [beslutning 0017](docs/decisions/0017-fortsett-siste-prosjekt.md). Bruk bare kjørerens bekreftede saks-ID i `resume`. Ved tvil må brukeren velge selv. Behold eldre sakers grunnlag ved lesing og videre arbeid. [«Fortsett med …»](docs/decisions/0022-fortsett-med-prosjekt.md) bekrefter valgt prosjekt. Kontroller prosjekt, saks-ID og revisjon mot fersk tilstand før visning.
 - SQLite-indeksen er avledet og kun til oppslag. Kontroller valgt sak i saksfilen. Ingen skriving ved lesing. Hold historikk, kildetekster og SOP-innhold utenfor indeksen. Vis bare den aktuelle handlingens utvalg under «Hva får rollen?». Se [beslutning 0018](docs/decisions/0018-indeks-for-gjenopptakelse.md).
 - [Prosjektvalg og kildeversjoner](docs/decisions/0020-prosjekter-og-kildeversjoner.md) følger saken. Se aldri i et annet prosjekt etter en reservesak. [Fordel oppdrag](docs/decisions/0021-fordel-oppdrag.md) viser en plan uten saksendring eller lås.
-- Lokal funksjonskontroll av Frontier med fiktive data og isolerte arbeidsmapper er tillatt. Kjør `python3.12 -B -m unittest discover -s scripts/tests -v`. Modellprøver og evalueringer holdes utenfor offentlig CI. Behold [intervjuversjonens prøvekrav](docs/intervjuversjon.md).
+- Lokal funksjonskontroll av Frontier med fiktive data og isolerte arbeidsmapper er tillatt. Kjør `python3.12 -B -m unittest discover -s scripts/tests -v`. Modellprøver og evalueringer holdes utenfor offentlig CI. Behold [prøvekravene](docs/provekrav.md).
 
 ## Rotfiler
 
@@ -82,6 +82,6 @@ Den som skrev en endring, vurderer, godkjenner eller merger den aldri selv.
 - Ingen installasjon i hjemmekatalogen. Innganger og konfigurasjon ligger i repoet. Innloggingsprofilen for ekte kjøring er en egen mappe utenfor repoet, med bare klientenes egen innlogging, og kjøreren leser den aldri.
 - Private data flyttes aldri inn i repoet, heller ikke tilbake fra en privat arbeidsklone.
 - Kjøreren i `evals/` endrer aldri README.
-- Til intervjuet vises Codex-inngangene bare mot svarstuben, og hver fremvisning merkes «Simulerte svar»; kjøreren skriver merket selv. Ekte Codex-oppstarter er sperret til fravær av kjørbare verktøy er dokumentert, og har ingen intervjumodus eller annet unntak. Ingen simulering teller i KPI-en. Se `docs/decisions/0012-codex-innganger-med-simulerte-svar.md`.
+- I simuleringen vises Codex-inngangene bare mot svarstuben, og hver fremvisning merkes «Simulerte svar»; kjøreren skriver merket selv. Ekte Codex-oppstarter er sperret til fravær av kjørbare verktøy er dokumentert, uten unntak. Ingen simulering teller i KPI-en. Se `docs/decisions/0012-codex-innganger-med-simulerte-svar.md`.
 - Hvert valg som styrer repoet, føres i `docs/decisions/` i samme PR som endringen.
 - README, denne fila og `docs/CONTEXT.md` endres i samme PR som det de forklarer.
