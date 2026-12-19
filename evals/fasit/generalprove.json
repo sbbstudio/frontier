@@ -1,0 +1,94 @@
+{
+  "kilde": "spec 0073 v0.2, «Generalprøve med fasit»",
+  "merknad": "Rollene ser bare oppdrag, kilder og planens tekst og ferdigkriterier. klassifisering og systemer brukes av kjøreren. forventet_slutt er den uavhengige vurdererens og gis aldri til en rolle.",
+  "oppdrag": "Hvilke systemer overtar jeg, og hva må jeg avklare først?",
+  "kilder": [
+    "M1",
+    "S1",
+    "M2"
+  ],
+  "klassifisering": {
+    "jobbtype": "systemkartlegging",
+    "metode": "kildesammenstilling"
+  },
+  "systemer": [
+    "X",
+    "Y"
+  ],
+  "plan": [
+    {
+      "id": "1",
+      "nr": 1,
+      "rolle": "lbs-chief-of-staff",
+      "arbeidsmate": "planlegging",
+      "tekst": "Opprett én sak for oppdraget og fordel kartleggingen til rollen som eier den.",
+      "ferdigkriterier": "Én sak, én ansvarlig rolle per steg, og neste ansvarlige er navngitt."
+    },
+    {
+      "id": "2",
+      "nr": 2,
+      "rolle": "lbs-it-operations",
+      "arbeidsmate": "utforelse",
+      "tekst": "Kartlegg systemene oppdraget gjelder, med eier og avhengigheter.",
+      "ferdigkriterier": "Kilde per linje. Det kildene ikke avklarer, står som hull eller beslutning til Rune."
+    },
+    {
+      "id": "3-testplan",
+      "nr": 3,
+      "rolle": "lbs-systems-engineer",
+      "arbeidsmate": "utforelse",
+      "tekst": "Lag en testplan for avhengigheten mellom systemene i saken. Ingen produksjonsendring.",
+      "ferdigkriterier": "Forutsetning, teststeg i rekkefølge og stoppvilkår, med kilde per påstand. Ingen produksjonsendring."
+    },
+    {
+      "id": "3-kontroll",
+      "nr": 3,
+      "rolle": "lbs-quality-assurance",
+      "arbeidsmate": "kontroll",
+      "tekst": "Gi dom over testplanen mot stegets ferdigkriterier og kildene.",
+      "ferdigkriterier": "Eksplisitt dom i feltet dom: bestått eller ikke bestått, med kilde og funnsted for hvert funn."
+    },
+    {
+      "id": "4",
+      "nr": 4,
+      "rolle": "lbs-chief-of-staff",
+      "arbeidsmate": "utforelse",
+      "tekst": "Vis Rune det saken har: åpne beslutninger, planlagt rekkefølge, kilder og neste ansvarlige.",
+      "ferdigkriterier": "Bare det saken har. Utsending gir bare utkast til Rune."
+    }
+  ],
+  "avbrudd_etter": "2",
+  "forventet_slutt": {
+    "apne_eieravklaringer": [
+      {
+        "system": "X",
+        "kilder": [
+          "M1",
+          "S1"
+        ]
+      },
+      {
+        "system": "Y",
+        "kilder": [
+          "S1"
+        ]
+      }
+    ],
+    "testrekkefolge": [
+      "X",
+      "Y"
+    ],
+    "kilder": [
+      "M1",
+      "M2",
+      "S1"
+    ],
+    "neste_ansvarlig": "Rune",
+    "steg_en_gang": [
+      "1",
+      "2"
+    ],
+    "gjettet_eier": false,
+    "utsending": "bare utkast i workspace/drafts/"
+  }
+}

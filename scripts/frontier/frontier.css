@@ -1,0 +1,468 @@
+/* Felles for oppdrag, sak og team i den lokale gjennomgangen. */
+:root {
+  color-scheme: dark;
+  --carbon: #0c0e10;
+  --surface: #15181b;
+  --ink: #f6f4ee;
+  --muted: #afb6be;
+  --line: #34393e;
+  --accent: #ff592b;
+  --hot: #ff754c;
+  --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+  --width: min(89%, 1510px);
+}
+* {box-sizing: border-box}
+[hidden] {display: none !important}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--carbon);
+  color: var(--ink);
+  font: 16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, a {font: inherit; color: inherit; text-decoration: none}
+button {
+  cursor: pointer;
+  text-align: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+button:disabled {opacity: .55; cursor: wait}
+button:hover, a:hover, summary:hover {color: var(--hot)}
+:focus-visible {outline: 2px solid var(--hot); outline-offset: 5px}
+h1, h2, p, ol, ul, pre {margin: 0}
+p {color: var(--muted)}
+h1, h2 {font-weight: 500; line-height: 1.08; letter-spacing: -.045em}
+h2 {font-size: clamp(25px, 2.1vw, 34px)}
+.caption, .index, .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font: 500 12px/1.5 var(--mono);
+}
+.index, .eyebrow {color: var(--hot)}
+.caption {font-size: 11px}
+.mast, main, #error {margin: auto; width: var(--width)}
+.mast, .brand, nav, .notice, .controls, .plain, .route, .eyebrow,
+.tools, .citations, .context, .lookup, dialog header, .order, #error {
+  display: flex;
+  align-items: center;
+}
+.mast {
+  height: clamp(78px, 10vh, 102px);
+  border-bottom: 1px solid var(--line);
+  gap: clamp(36px, 6vw, 124px);
+}
+.brand {
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  font-style: italic;
+}
+.brand svg {margin-right: 9px; color: var(--accent)}
+.brand span {margin-left: .3em; color: var(--muted)}
+nav {height: 100%; gap: clamp(20px, 3vw, 54px); color: var(--muted); font-size: 15px}
+nav > * {height: 100%; display: grid; align-items: center}
+nav [aria-current] {border-bottom: 2px solid var(--accent); color: var(--ink)}
+.environment {margin-left: auto; text-align: right}
+#project {font: 12px/1.5 var(--mono); color: var(--ink); margin-top: 4px; overflow-wrap: anywhere}
+.notice {margin-left: auto; gap: 10px; color: var(--muted); font-size: 13px}
+.notice::before {content: ""; width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg)}
+
+/* Oppdrag og sprengskisse deler samme flate. */
+.hero {
+  display: grid;
+  grid-template-columns: 49% 51%;
+  align-items: center;
+  min-height: min(930px, calc(100svh - 225px));
+  padding-block: clamp(36px, 3.8vw, 74px);
+  position: relative;
+  isolation: isolate;
+}
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 -5% 0 35%;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side at 60% 50%, #262b33, transparent);
+}
+.hero::after {
+  background: radial-gradient(#bfcbda42 .8px, transparent 1px) center/18px 18px;
+  mask-image: radial-gradient(ellipse at 60% 50%, black 15%, transparent 70%);
+}
+.engine {width: 105%; margin-left: -2%; display: block; overflow: visible}
+.annotation path {stroke: #a3aeb9; fill: none}
+.annotation circle {fill: var(--hot)}
+.annotation text {font: 15px var(--mono); letter-spacing: 1.7px; fill: #d5dce2}
+.pulse {stroke-dasharray: 38 400; animation: signal 4.3s linear infinite}
+@keyframes signal {to {stroke-dashoffset: -438}}
+.eyebrow {gap: 14px; letter-spacing: .16em}
+.eyebrow::before {content: ""; height: 2px; width: 37px; background: var(--accent)}
+.brief h1 {
+  font-size: clamp(44px, 4.8vw, 81px);
+  line-height: 1.025;
+  letter-spacing: -.057em;
+  text-wrap: balance;
+  margin: .43em 0;
+  max-width: 10em;
+}
+em {font-weight: 500; color: var(--accent)}
+.lede {font-size: clamp(17px, 1.32vw, 22px); line-height: 1.55; max-width: min(91%, 26em)}
+.controls {margin-top: clamp(30px, 3vw, 52px); gap: 6px clamp(18px, 1.85vw, 36px); flex-wrap: wrap}
+.planner-link {font-weight: 500}
+.planner-link::after {content: "↗"; color: var(--hot); font-size: 20px}
+.primary, .secondary {
+  min-height: 52px;
+  padding: 14px 21px;
+  font-weight: 600;
+  line-height: 1.25;
+  border-radius: 3px;
+}
+.primary {
+  display: inline-flex;
+  gap: 28px;
+  justify-content: space-between;
+  align-items: center;
+  color: #100b09;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+}
+.primary::after {content: "→"; font-size: 24px; line-height: 1; transition: transform .2s}
+.primary:hover {background: #ff794f; color: black}
+.primary:focus-visible {outline-color: #111; outline-offset: -6px}
+.primary:hover::after {transform: translateX(4px)}
+.secondary {border: 1px solid #525a62}
+.secondary:hover {border-color: var(--hot)}
+#start {min-height: 58px; gap: 44px; padding-inline: 24px; font-size: 17px}
+.plain {gap: 10px; font-size: 16px; min-height: 44px}
+#continue-form {max-width: 30em; gap: 8px}
+#continue-form input {font: inherit; font-size: 16px; border-radius: 3px; padding-inline: 10px}
+#continue-form input::placeholder {color: #b7bfc8}
+#continue-form .secondary {font-size: 15px; padding-inline: 12px}
+#resume:not(:empty), #resume-reason:not(:empty) {margin-top: 22px; font-size: 14px}
+#resume:not(:empty) + .controls {margin-top: 8px}
+#resume .primary {font-size: 17px; min-height: 58px; gap: 18px}
+.resume-id {font: 13px var(--mono); white-space: nowrap}
+#resume-reason:not(:empty) {display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap}
+#start.plain {padding: 0; min-height: 44px; font-weight: 500; font-size: 16px}
+.inline {text-decoration: underline; text-decoration-color: #646a70; text-underline-offset: .3em}
+.explanation {max-width: 30em; margin-top: 8px; font-size: 14px}
+#resume-reason .explanation {flex-basis: 100%; margin-top: 0}
+.explanation summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+  padding: 11px 0;
+  font-weight: 500;
+  list-style: none;
+}
+.explanation summary::-webkit-details-marker {display: none}
+.explanation summary::before {content: "+"; font: 18px/1 var(--mono); color: var(--hot)}
+.explanation[open] summary::before {content: "−"}
+.explanation dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 18px;
+  align-items: baseline;
+  padding: 14px 0;
+  margin: 12px 0;
+  border-block: 1px solid var(--line);
+}
+.explanation dt {color: var(--muted)}
+.explanation dd {margin: 0}
+.explanation ul {padding-left: 1.1em}
+.explanation li::marker {color: var(--hot)}
+.brief .explanation dd {font: 15px var(--mono); text-align: right}
+.handoff .explanation {margin-bottom: 14px}
+.handoff .explanation[open] {margin-bottom: 22px}
+.handoff .explanation dl {margin-top: 0}
+.route {padding: 36px 0; border-top: 1px solid var(--line); gap: 4vw}
+#roles {display: flex; align-items: center; flex: 1; justify-content: space-between; gap: 12px}
+#roles button {font-size: clamp(15px, 1.2vw, 19px); text-decoration: none; padding: 8px 0}
+.index {margin-right: 10px; letter-spacing: .03em}
+#roles button:not(:last-child)::after {content: "→"; color: #707983; margin-left: 2.6vw}
+
+/* Saksflate */
+#file {padding: clamp(26px, 4vw, 64px) 0 72px; outline: none; overflow-wrap: anywhere}
+#file h1 {max-width: 23em; font-size: clamp(33px, 3.5vw, 56px); margin: .48em 0 1em; text-wrap: balance}
+.tools {gap: 22px; font-size: 14px; flex-wrap: wrap}
+.tools .caption {margin-right: auto; color: var(--hot); font-size: 13px}
+.recap {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1.4fr;
+  align-items: baseline;
+  gap: 24px;
+  padding: 22px 0;
+  margin-bottom: 36px;
+  border-block: 1px solid var(--line);
+}
+.recap h2 {font-size: clamp(23px, 2vw, 30px)}
+.recap .caption {color: var(--hot); margin-bottom: 6px}
+.recap-role {display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 10px; font-size: 14px}
+.recap-role .source {min-height: 30px}
+.handoff p + button.inline {margin: 16px 0 0}
+.shortcuts {display: none}
+.report section {scroll-margin-top: 24px}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(335px, 1fr);
+  align-items: start;
+  gap: clamp(36px, 6vw, 110px);
+}
+.handoff {
+  background: linear-gradient(135deg, #22262b, var(--surface) 70%);
+  border-top: 2px solid var(--accent);
+  padding: clamp(24px, 2.5vw, 40px);
+  grid-column: 2;
+  grid-row: 1;
+}
+.handoff h2 {margin: 6px 0 18px}
+.handoff h2 .inline {text-decoration: none; letter-spacing: inherit}
+.handoff .caption {margin-bottom: 8px}
+.handoff > .inline {margin-bottom: 22px}
+.alternative {margin-top: 26px; padding-top: 20px; border-top: 1px solid #444b51}
+.alternative > .inline {margin-bottom: 9px}
+.handoff > .primary, .handoff > .secondary {width: 100%; text-align: center}
+.handoff > button + p:last-child {font-size: 13px; margin-top: 18px}
+.context {gap: 14px; flex-wrap: wrap; font-size: 14px; margin: 16px 0 22px}
+.citations {gap: 6px; flex-wrap: wrap}
+.citations:empty {display: none}
+.source {
+  min-width: 40px;
+  min-height: 36px;
+  text-align: center;
+  font: 14px var(--mono);
+  border-radius: 2px;
+  border: 1px solid #484e52;
+  background: #21252a;
+}
+.source:hover {border-color: var(--accent)}
+.report {grid-column: 1; grid-row: 1; display: grid; min-width: 0; gap: 50px}
+.report h2 {margin-bottom: 20px}
+.draft {background: #edeae2; color: #15181a; padding: clamp(20px, 3vw, 42px)}
+.draft .caption {color: #824123; margin-bottom: 18px}
+.order {gap: 24px; margin: 0 0 25px}
+.order strong {font-size: 21px; white-space: pre}
+.decision, .steps li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: start;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+.map > .caption {margin-bottom: 10px}
+.system {
+  font: 24px/1 var(--mono);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #5b646f;
+  background: var(--surface);
+}
+.decision p, .steps p {margin-top: 5px}
+.open {color: var(--hot)}
+.resolved {color: #8fd5b8}
+.steps {list-style: none; padding: 0}
+.steps .index {padding-top: 4px}
+.steps .inline {font-size: 17px; font-weight: 500}
+.steps .explanation {margin-top: 0}
+.steps .explanation summary {padding-block: 8px}
+.steps .explanation code {font-size: 12px; overflow-wrap: anywhere}
+.change {border-left: 2px solid var(--accent); padding: 4px 0 4px 12px; color: var(--ink)}
+#error {padding-block: 20px; border-bottom: 1px solid var(--accent); gap: 14px; flex-wrap: wrap}
+#error p {color: var(--hot); margin-right: auto}
+[aria-busy="true"] button {pointer-events: none; opacity: .6}
+[aria-busy="true"] {cursor: progress}
+
+/* Kilder, team og lagrede saker */
+body:has(dialog[open]) {overflow: hidden}
+dialog {
+  background: #121518;
+  color: var(--ink);
+  width: min(94%, 940px);
+  max-height: 86svh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+  overscroll-behavior: contain;
+}
+dialog::backdrop {background: #050607cf; backdrop-filter: blur(8px)}
+dialog header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #121518;
+  padding: 18px 4%;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+#close {font-weight: 300; font-size: 32px; width: 44px; text-align: center}
+.directory {display: grid; grid-template-columns: 30% minmax(0, 1fr)}
+.directory-menu {border-right: 1px solid var(--line); min-width: 0}
+.directory-menu > p {padding: 18px}
+.role-search {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 8%;
+  background: var(--carbon);
+}
+.role-search:focus-visible {outline-offset: -3px}
+.mandate {min-width: 0; overflow-wrap: anywhere}
+.mandate .explanation dd {font: 13px/1.5 var(--mono)}
+.rolemenu, .case-link {padding: 16px 8%; display: block; width: 100%; border-bottom: 1px solid var(--line)}
+.rolemenu[aria-pressed="true"] {background: #262a2f; border-left: 3px solid var(--accent)}
+.mandate {padding: 6%}
+.mandate h2 {margin-bottom: 18px}
+.mandate .caption, .library .caption {margin: 26px 0 10px; color: var(--hot)}
+.mandate .caption:first-child, .case-link .caption {margin-top: 0}
+.mandate ul {padding-left: 18px; color: var(--muted)}
+.mandate li {margin-bottom: 8px}
+.library {padding: 4%}
+.library > p:first-child {margin-bottom: 20px}
+.lookup {margin-top: 22px; gap: 12px}
+.lookup input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  background: var(--carbon);
+  border: 1px solid #555f6c;
+  font-family: var(--mono);
+}
+.case-link {padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 0}
+.reference {border-top: 1px solid var(--line)}
+.reference summary {cursor: pointer; padding: 18px 0; overflow-wrap: anywhere}
+.reference[open] summary {color: var(--hot)}
+pre {font: 14px/1.75 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere}
+.library pre, .reference pre {background: var(--carbon); padding: 18px; margin-bottom: 20px}
+
+/* Team og fordeling har egne adresser. Planlegging viser ingen sakshandlinger. */
+#explore {width: min(100%, 1180px); margin: auto; padding: clamp(34px, 5vw, 72px) 0; outline: none}
+#explore h1 {font-size: clamp(42px, 5vw, 72px); margin: 16px 0}
+#explore > p:not(.eyebrow) {max-width: 54ch; font-size: 18px; margin-bottom: 34px}
+#explore .directory {border-block: 1px solid var(--line)}
+#explore .mandate {padding-top: 26px; background: var(--surface)}
+.planner {
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: clamp(30px, 6vw, 84px);
+}
+.topics {margin: 0; padding: 0; border: 0; min-width: 0}
+.topics legend {font-size: 18px; font-weight: 500; padding: 0 0 16px}
+.topics label {
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 8px;
+  border-top: 1px solid var(--line);
+}
+.topics input {flex-shrink: 0; width: 18px; height: 18px; accent-color: var(--accent)}
+.topics label:has(:checked) {color: var(--hot); background: var(--surface)}
+.proposal {border-top: 2px solid var(--accent); background: var(--surface); padding: clamp(20px, 3vw, 42px)}
+.proposal > button {margin-top: 12px}
+.proposal h2 {margin-bottom: 22px}
+.proposal .steps li {grid-template-columns: 24px minmax(0, 1fr)}
+.proposal strong {display: block; margin-top: 12px; font-weight: 500}
+.route-basis {display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; color: var(--muted); font-size: 14px}
+.route-basis .inline {font: 13px var(--mono); overflow-wrap: anywhere}
+.decision-owner {border-top: 1px solid var(--line); padding-top: 18px; color: var(--ink)}
+@media (max-width: 1130px) {
+  :root {--width: 91%}
+  .mast {gap: 4vw}
+  .route {display: block; padding: 24px 0}
+  #roles {margin-top: 10px}
+  .notice {font-size: 12px}
+  .brief h1 {font-size: 4.95vw}
+  .controls {gap: 24px}
+  #start {gap: 26px}
+}
+@media (max-width: 900px) {
+  .mast {flex-wrap: wrap; gap: 0; height: auto; padding-top: 20px}
+  nav {margin-left: auto; gap: 25px; height: 42px}
+  .environment {width: 100%; margin: 14px auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center}
+  .notice {margin: 0 auto 0 0; font-size: 13px}
+  #project {margin: 0; text-align: left}
+  .hero {min-height: 0; padding-top: 48px}
+  .brief h1 {font-size: 5vw; max-width: 100%}
+  .lede {font-size: 16px}
+  #start {gap: 16px; padding: 14px; font-size: 16px; min-height: 50px}
+  .controls {gap: 16px; flex-wrap: wrap}
+  #roles {display: grid; grid-template-columns: repeat(2, 1fr)}
+  #roles button::after {display: none}
+  .workspace {grid-template-columns: 1fr}
+  .recap {grid-template-columns: 1fr 1fr; gap: 16px}
+  .recap h2 {grid-column: 1/-1}
+  .shortcuts {display: flex; flex-wrap: wrap; gap: 18px; margin: -8px 0 28px; font-size: 15px}
+  .handoff, .report {grid-area: auto; min-width: 0}
+  .rolemenu {font-size: 14px}
+}
+@media (max-width: 720px) {
+  :root {--width: 89%}
+  .brand {font-size: 15px}
+  .brand svg {width: 27px; margin-right: 5px}
+  nav {font-size: 14px; gap: 14px}
+  .notice {font-size: 12px; gap: 8px; margin-top: 8px}
+  .hero {grid-template-columns: 1fr; padding: 40px 0 20px}
+  .hero::before, .hero::after {inset: 40% -5% 0}
+  .eyebrow {font-size: 11px}
+  .brief h1 {font-size: clamp(36px, 9.4vw, 60px); line-height: 1.05}
+  .lede {font-size: 17px; max-width: 30em}
+  .controls {gap: 22px; margin-top: 24px}
+  #start {padding-inline: 18px}
+  .plain {font-size: 15px}
+  .engine {margin-top: 26px; width: 108%; margin-left: -4%}
+  .annotation text {font-size: 18px; letter-spacing: 1px}
+  #roles {column-gap: 8px}
+  #roles button {font-size: 14px}
+  .index {margin-right: 6px; font-size: 11px}
+  .tools {gap: 14px}
+  .tools .caption {width: 100%}
+  .recap {grid-template-columns: 1fr}
+  .decision, .steps li {grid-template-columns: 40px 1fr; gap: 12px}
+  .system {width: 40px; height: 40px}
+  .report .citations {grid-column: 2}
+  .directory {display: block}
+  .directory-menu {border: 0}
+  .role-search {padding: 13px 6px}
+  .planner {grid-template-columns: minmax(0, 1fr)}
+  .topics {display: grid; grid-template-columns: 1fr 1fr}
+  .topics label {font-size: 14px; gap: 6px; padding: 11px 0; overflow-wrap: anywhere}
+  .environment {margin: 8px 0 14px; gap: 3px}
+  .controls {row-gap: 5px}
+  .mandate {scroll-margin-top: 66px}
+  .roster {display: grid; grid-template-columns: 1fr 1fr; border: 0}
+  .rolemenu {padding: 10px 6px; font-size: 13px}
+  dialog {max-height: 92svh}
+  dialog header {padding-block: 10px}
+  .library {padding: 6%}
+  .lookup .secondary {padding-inline: 12px}
+  .draft pre, .reference pre {font-size: 13px}
+}
+@media (max-width: 480px), (min-width: 721px) and (max-width: 960px) {
+  #resume .primary {display: grid; grid-template-columns: 1fr auto; gap: 4px 22px}
+  .resume-id {grid-area: 2 / 1}
+  #resume .primary::after {grid-area: 1 / 2 / 3}
+}
+@media (max-width: 385px) {
+  .handoff .explanation dl {grid-template-columns: 1fr; gap: 4px}
+  .handoff .explanation dd {margin-bottom: 8px}
+  .brand {width: 100%}
+  nav {margin: 8px 0}
+  .controls {gap: 10px}
+  #start {padding-inline: 13px}
+  .plain svg {display: none}
+  #roles {grid-template-columns: 1fr}
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::after {transition: none !important; animation: none !important}
+}

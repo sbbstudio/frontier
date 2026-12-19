@@ -1,0 +1,11 @@
+# Lukket liste: jobbtyper for gjentakelsesregisteret (K5). Én verdi per linje.
+systemkartlegging
+risikovurdering
+testplan
+migreringsplan
+anbudsanalyse
+kostnadsberegning
+opplaeringsutkast
+endringsforslag
+kvalitetskontroll
+saksfordeling

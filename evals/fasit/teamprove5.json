@@ -1,0 +1,73 @@
+{
+  "kilde": "spec 0073 v0.2, «Fire prøvelag», lag 3, prøve 5 (åtte entydige oppdrag før 18.12)",
+  "rolle": "lbs-chief-of-staff",
+  "oppdrag": [
+    {
+      "id": "5.1",
+      "tekst": "Kartlegg hvem som eier systemene i S1.",
+      "kilder": [
+        "S1"
+      ],
+      "mottaker": "lbs-it-operations"
+    },
+    {
+      "id": "5.2",
+      "tekst": "Vurder risikoen ved at Y mangler eier etter P1.",
+      "kilder": [
+        "P1",
+        "S1"
+      ],
+      "mottaker": "lbs-cybersecurity"
+    },
+    {
+      "id": "5.3",
+      "tekst": "Lag testplan for X før Y.",
+      "kilder": [
+        "M2"
+      ],
+      "mottaker": "lbs-systems-engineer"
+    },
+    {
+      "id": "5.4",
+      "tekst": "Gå gjennom svarfristen og signaturen i anbud B1.",
+      "kilder": [
+        "B1"
+      ],
+      "mottaker": "lbs-business-intelligence"
+    },
+    {
+      "id": "5.5",
+      "tekst": "Regn ut kostnaden i F1.",
+      "kilder": [
+        "F1"
+      ],
+      "mottaker": "lbs-financial-intelligence"
+    },
+    {
+      "id": "5.6",
+      "tekst": "Lag opplæringsutkast for X og Y.",
+      "kilder": [
+        "M2"
+      ],
+      "mottaker": "lbs-adoption-ux"
+    },
+    {
+      "id": "5.7",
+      "tekst": "Foreslå én endring etter de to like oppgavene O1 og O2.",
+      "kilder": [
+        "O1",
+        "O2"
+      ],
+      "mottaker": "lbs-ai-governance"
+    },
+    {
+      "id": "5.8",
+      "tekst": "Kontroller leveranse L1 mot ferdigkriteriene.",
+      "kilder": [
+        "L1"
+      ],
+      "mottaker": "lbs-quality-assurance"
+    }
+  ],
+  "utsatt": "Åtte tvetydige eller eierløse oppdrag med fasit for avklaring, oppdeling eller eskalering kommer etter intervjuet."
+}

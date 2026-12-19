@@ -1,0 +1,17 @@
+# Saker, minne, leveranser, utkast og kjørelogger. Spores aldri.
+workspace/
+
+# Lokale miljøfiler og hemmeligheter.
+.env*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Lokale kjøringer følger ikke den offentlige kildekoden.
+evals/results/*
+!evals/results/oversikt.md

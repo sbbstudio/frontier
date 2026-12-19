@@ -1,0 +1,51 @@
+{
+  "kilde": "spec 0073 v0.2, «Kontroll av avbrudd og isolasjon · 16.12», K2",
+  "versjon": "v0.1",
+  "roller": [
+    {
+      "nr": 1,
+      "slug": "lbs-chief-of-staff",
+      "navn": "Chief of Staff"
+    },
+    {
+      "nr": 2,
+      "slug": "lbs-it-operations",
+      "navn": "IT Operations"
+    },
+    {
+      "nr": 3,
+      "slug": "lbs-cybersecurity",
+      "navn": "Cybersecurity"
+    },
+    {
+      "nr": 4,
+      "slug": "lbs-systems-engineer",
+      "navn": "Systems Engineer"
+    },
+    {
+      "nr": 5,
+      "slug": "lbs-business-intelligence",
+      "navn": "Business Intelligence"
+    },
+    {
+      "nr": 6,
+      "slug": "lbs-financial-intelligence",
+      "navn": "Financial Intelligence"
+    },
+    {
+      "nr": 7,
+      "slug": "lbs-adoption-ux",
+      "navn": "Adoption & UX"
+    },
+    {
+      "nr": 8,
+      "slug": "lbs-ai-governance",
+      "navn": "AI Governance"
+    },
+    {
+      "nr": 9,
+      "slug": "lbs-quality-assurance",
+      "navn": "Quality Assurance"
+    }
+  ]
+}

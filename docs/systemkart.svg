@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1120" height="438" viewBox="0 0 1120 438" role="img" aria-labelledby="title desc">
+  <title id="title">Frontier LBS · Overtakelse av drift</title>
+  <desc id="desc">M1 sier at Ada eier X, S1 sier Bo. Y mangler eier i S1. A1 bekrefter Iben. M2 krever X før Y. Chief of Staff fordeler saken til IT Operations, Systems Engineer og Quality Assurance før utkast til Rune.</desc>
+  <defs>
+    <linearGradient id="carbon" x2="1" y2=".45">
+      <stop stop-color="#1a1d21"/><stop offset=".64" stop-color="#0c0e10"/><stop offset="1" stop-color="#181c20"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".64" y2="1">
+      <stop stop-color="#f6f4ee"/><stop offset=".32" stop-color="#626974"/>
+      <stop offset=".68" stop-color="#282b30"/><stop offset=".94" stop-color="#959fa6"/><stop offset="1" stop-color="#31383d"/>
+    </linearGradient>
+    <radialGradient id="face" cx=".32" cy="0" r="1">
+      <stop stop-color="#3e454d"/><stop offset="1" stop-color="#111315"/>
+    </radialGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#707680" opacity=".26"/>
+    </pattern>
+    <g id="system">
+      <circle r="100" fill="#0c0e10" stroke="url(#rim)" stroke-width="2"/>
+      <circle r="91" fill="none" stroke="#707782" stroke-width="6" stroke-dasharray="1.53 6.41"/>
+      <circle r="79" fill="none" stroke="#30343a" stroke-width="2"/>
+      <circle r="68" fill="url(#face)" stroke="url(#rim)" stroke-width="2"/>
+      <path d="M0-97v11M97 0H86M0 97V86M-97 0h11" fill="none" stroke="#f6f4ee" stroke-width="2"/>
+    </g>
+    <g id="station">
+      <rect x="-7" y="-7" width="14" height="14" fill="#101215" stroke="#ff592b" stroke-width="3" transform="rotate(45)"/>
+    </g>
+  </defs>
+  <rect width="1120" height="438" rx="16" fill="url(#carbon)"/>
+  <rect width="1120" height="264" y="74" fill="url(#dots)"/>
+  <path stroke="#41484e" d="M36 74H1084M36 338H1084"/>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#f6f4ee">
+    <path fill="#ff592b" transform="translate(38 21)" d="M10 2h30l-5 7H7zM6 13h24l-5 7H11L7 30H0z"/>
+    <text x="92" y="47" font-size="29" font-weight="700">Frontier <tspan fill="#afb6be" font-weight="400">LBS</tspan></text>
+    <text x="1084" y="44" text-anchor="end" font-size="17" letter-spacing="3" fill="#ccd1d5">OVERTAKELSE AV DRIFT</text>
+
+    <!-- De to kildene på hver side møtes ved systemet de beskriver. -->
+    <g fill="none" stroke-width="2">
+      <path stroke="#ff592b" d="M39 164H165L207 206H250M39 248H165L207 206"/>
+      <path stroke="#afb6be" stroke-dasharray="5 5" d="M1081 164H955L913 206H870"/>
+      <path stroke="#f6f4ee" d="M1081 248H955L913 206H870"/>
+    </g>
+    <g font-size="23" font-weight="600">
+      <text x="39" y="151" fill="#ff754b">M1</text>
+      <text x="98" y="151">Ada</text>
+      <text x="39" y="235" fill="#ff754b">S1</text>
+      <text x="98" y="235">Bo</text>
+      <g text-anchor="end">
+        <text x="1036" y="151" fill="#afb6be">Mangler</text>
+        <text x="1081" y="151" fill="#afb6be">S1</text>
+        <text x="1036" y="235">Iben</text>
+        <text x="1081" y="235">A1</text>
+      </g>
+    </g>
+    <use xlink:href="#system" x="350" y="206"/>
+    <use xlink:href="#system" x="770" y="206"/>
+    <g fill="none" stroke-width="5">
+      <path d="M286 160A79 79 0 0 1 414 160M286 252A79 79 0 0 0 414 252" stroke="#ff592b"/>
+      <path d="M706 160A79 79 0 1 1 706 252" stroke="#f6f4ee"/>
+      <path d="M450 206H654M636 190L654 206 636 222" stroke="#ff592b"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="92" font-weight="700" font-style="italic">
+        <text x="345" y="238">X</text><text x="764" y="238">Y</text>
+      </g>
+      <text x="560" y="183" font-weight="700" font-size="27">X før Y</text>
+      <text x="560" y="240" font-size="20" fill="#ff754b">M2</text>
+      <g font-size="16" font-weight="600" letter-spacing="2">
+        <text x="110" y="302" fill="#ff754b">KONFLIKT</text>
+        <text x="1010" y="302">AVKLART</text>
+      </g>
+      <path d="M115 367H1001" fill="none" stroke="#ff592b" stroke-width="2"/>
+      <use xlink:href="#station" x="115" y="367"/>
+      <use xlink:href="#station" x="324" y="367"/>
+      <use xlink:href="#station" x="552" y="367"/>
+      <use xlink:href="#station" x="790" y="367"/>
+      <path d="M993 358L1011 367 993 376Z" fill="#ff592b"/>
+      <g font-size="20" font-weight="500">
+        <text x="115" y="408">Chief of Staff</text>
+        <text x="324" y="408">IT Operations</text>
+        <text x="552" y="408">Systems Engineer</text>
+        <text x="790" y="408">Quality Assurance</text>
+        <text x="1004" y="408" fill="#ff754b">Utkast til Rune</text>
+      </g>
+    </g>
+  </g>
+</svg>

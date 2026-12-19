@@ -1,0 +1,23 @@
+{
+  "verktøy": "fitness-check.py",
+  "skrevet": "2026-12-16",
+  "commit": "927ed679b49d1ecbe465278ea64e8a8529efee9c",
+  "metrics": {
+    "root_files": 6,
+    "root_code_files": 0,
+    "files_over_cap": 0,
+    "functions_over_cap": 0,
+    "max_file_lines": 557,
+    "untimed_calls": {
+      "http": 0,
+      "subprocess": 0,
+      "llm": 0,
+      "annet": 0
+    },
+    "test_ratio": 0.337,
+    "shims": 0
+  },
+  "output_kpi": {
+    "agentprover_bestatt": 0
+  }
+}

@@ -1,0 +1,7 @@
+# Lukket liste: metoder for gjentakelsesregisteret (K5). Én verdi per linje.
+kildesammenstilling
+avviksanalyse
+regnestykke
+stegplan
+intervju
+kontroll-mot-krav

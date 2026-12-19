@@ -1,0 +1,29 @@
+{
+  "merknad": "Dokumenterte innebygde deler per målt klientversjon. Kontrollen før fagdata godtar bare disse i tillegg til rollens egen inngang. Ukjent versjon stopper prøven. Målt 16.12.2026 i ren profil, se docs/decisions/0006-maalt-isolasjon-og-ekte-innganger.md og docs/decisions/0010-ekte-kjorevei-med-abonnement.md.",
+  "claude": {
+    "2.1.348": {
+      "verktoy": ["Read"],
+      "plugins_av": ["cc-plugin-agents-md@builtin", "cc-plugin-plugin-authoring@builtin", "cc-plugin-verbs@builtin"],
+      "plugins_pa": ["cc-plugin-privacy"],
+      "plugins_pa_grunn": "cc-plugin-privacy er kategori security («Blocks your email as a client ID») og lar seg ikke slå av med prosjektinnstillinger. Den beholdes, fordi den er en sikkerhetskontroll.",
+      "kommandoer": ["__remote-workflow", "agents", "auto-mode-setup", "autocompact", "batch", "claude-api", "clear", "code-review", "color", "compact", "config", "context", "dataviz", "debug", "deep-research", "doctor", "effort", "fast", "fewer-permission-prompts", "focus", "goal", "heapdump", "init", "insights", "list-agents", "loop", "mcp", "model", "output-style", "recap", "reload-plugins", "reload-skills", "rename", "run", "run-skill-generator", "security-review", "simplify", "team-onboarding", "update-config", "usage", "verify", "workflow-authoring", "workflow-launch-exec"],
+      "skills": ["batch", "claude-api", "code-review", "dataviz", "debug", "deep-research", "doctor", "fewer-permission-prompts", "loop", "run", "run-skill-generator", "simplify", "update-config", "verify", "workflow-authoring"],
+      "agenter": ["Explore", "Plan", "claude", "general-purpose", "statusline-setup"],
+      "inaktive_grunn": "Kommandoene, skillsene og agentene over er innebygde. Uten verktøyene Skill og Agent kan modellen ikke bruke dem, og kontrollen krever at begge mangler.",
+      "innlogging": {"authMethod": ["claude.ai"], "apiProvider": ["firstParty"], "maalt": false, "grunn": "Godkjent er abonnementsinnlogging fra «claude auth login --claudeai». Uinnlogget profil er målt (loggedIn false, authMethod none, apiProvider firstParty). Verdien authMethod for innlogget abonnement er ikke målt; avviker den, stopper kontrollen til den er målt og ført her."},
+      "nokkelkilde_ekte": "none"
+    }
+  },
+  "codex": {
+    "0.178.0": {
+      "slaa_av": ["apps", "browser_use", "browser_use_external", "browser_use_full_cdp_access", "in_app_browser", "computer_use", "hooks", "plugins", "remote_plugin", "shell_tool", "unified_exec", "image_generation", "multi_agent", "tool_suggest", "view_image", "sleep_tool", "goals", "collaboration_modes", "mcp_connection_sharing", "skill_mcp_dependency_install", "code_mode_host"],
+      "innstillinger": ["skills.bundled.enabled=false", "web_search=disabled", "approval_policy=never", "tools.experimental_request_user_input={enabled=false}", "default_permissions=lbs", "permissions.lbs={filesystem={\":workspace_roots\"=\"read\"},network={enabled=false}}"],
+      "verktoy": [],
+      "sandkasse_grunn": "--sandbox read-only overstyrer profilen og gir lesing av :root. Uten flagget gir profilen lbs bare lesing av kontekstmappa og klientens egen midlertidige mappe under CODEX_HOME/tmp, og stengt nett.",
+      "innlogging": {"status_prefiks": "Logged in using ChatGPT", "maalt": false, "grunn": "Godkjent er ChatGPT-innlogging fra «codex login». Uinnlogget profil er målt («Not logged in»). Teksten for innlogget ChatGPT er ikke målt; avviker den, stopper kontrollen til den er målt og ført her."},
+      "verktoyfravaer_bevisbart": false,
+      "verktoyfravaer_grunn": "Målt 16.12.2026 uten innlogging og uten modell: «codex debug prompt-input» med dagens valg og gpt-6.3-astra viser ti verktøy i additional_tools (functions.exec, functions.wait, functions.send_message_to_user_async, functions.list_agent_models, collaboration.followup_task, collaboration.interrupt_agent, collaboration.list_agents, collaboration.send_message, collaboration.spawn_agent, collaboration.wait_agent); svarstubens modell viser ingen. Med --disable incremental_tools viser prompt-input null, men forespørselen fra codex exec med samme valg har dem fortsatt. Null i prompt-input beviser derfor ikke fravær, og ingen støttet innstilling er funnet som fjerner dem.",
+      "ikke_maalbart_ekte": {"verktoy": "Øktfila i CODEX_HOME fører additional_tools, men ikke forespørselens felt tools, og den ekte veien avskjærer ingen trafikk.", "effektiv_modell": "Codex melder bare omruting («model rerouted: A -> B») når tjenesten oppgir en annen modell i openai-model. Samme modell og manglende oppgave gir samme fravær, så modellen kan ikke bekreftes positivt."}
+    }
+  }
+}

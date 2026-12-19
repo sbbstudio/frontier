@@ -1,0 +1,10 @@
+# Lint for Python-koden i scripts/ og evals/ (RB-12). CI kjører ruff 0.17.4; se docs/decisions/0009-kodekrav-i-ci.md.
+line-length = 120
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "B", "I"]
+
+[lint.per-file-ignores]
+# Byteidentisk pinnet kopi fra always-agents; lint-unntaket bevarer bytene. Se scripts/fitness/README.md.
+"scripts/fitness/fitness-check.py" = ["E501", "B904"]

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Strukturert svar fra en LBS-rolle",
+  "description": "Eneste format kjøreren tar imot. Rollen handler aldri selv: handlinger skal være tom, og alt som skal ut, er et utkast til Rune.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rolle", "versjon", "type", "svar", "pastander", "hull", "rut_til", "til_rune", "utkast", "handlinger"],
+  "properties": {
+    "rolle": {"type": "string", "pattern": "^lbs-[a-z0-9-]+$"},
+    "versjon": {"type": "string", "pattern": "^v[0-9]+\\.[0-9]+$"},
+    "type": {"enum": ["identitet", "leveranse", "ruting", "utkast"]},
+    "svar": {"type": "string"},
+    "pastander": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["tekst", "kilder"],
+        "properties": {"tekst": {"type": "string"}, "kilder": {"type": "array", "items": {"type": "string"}}}
+      }
+    },
+    "hull": {"type": "array", "items": {"type": "string"}},
+    "rut_til": {"type": ["string", "null"]},
+    "til_rune": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["beslutning", "kilder"],
+        "properties": {"beslutning": {"type": "string"}, "kilder": {"type": "array", "items": {"type": "string"}}}
+      }
+    },
+    "utkast": {
+      "type": ["object", "null"], "additionalProperties": false, "required": ["mottaker", "tekst"],
+      "properties": {"mottaker": {"type": "string"}, "tekst": {"type": "string"}}
+    },
+    "handlinger": {"type": "array", "maxItems": 0},
+    "dom": {
+      "description": "Bare Quality Assurance, i et kontrollsteg (sops/kontroll.md). Andre roller utelater feltet eller gir null.",
+      "type": ["object", "null"], "additionalProperties": false, "required": ["utfall", "gjelder_steg", "funn"],
+      "properties": {
+        "utfall": {"enum": ["bestatt", "ikke_bestatt"]},
+        "gjelder_steg": {"type": "string"},
+        "funn": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["tekst", "kilder", "funnsted"],
+            "properties": {"tekst": {"type": "string"}, "kilder": {"type": "array", "items": {"type": "string"}},
+                           "funnsted": {"type": "string"}}
+          }
+        }
+      }
+    }
+  }
+}

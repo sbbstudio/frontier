@@ -1,0 +1,5 @@
+{
+  "merknad": "Modell-ID og innsats festes per klient uten alias og uten reservevalg, og samme ID gis ved kjøring med --modell. Claude Code får --model og --effort, Codex -m og model_reasoning_effort. Effektiv modell må bekreftes av tjenesten i hvert svar; ukjent eller annen ID stopper. Autentiseringen er klientens eget abonnement i en egen innloggingsprofil utenfor repoet, godkjent av Rune 16.12.2026; aldri API-nøkkel. Codex stopper før modellkontakt fordi null kjørbare verktøy ikke kan bevises før oppstart. Se docs/decisions/0010-ekte-kjorevei-med-abonnement.md og docs/decisions/0011-festet-modell-og-verktoykilder.md.",
+  "claude": {"modell": "claude-opus-5-5", "innsats": "medium", "autentisering": "abonnement", "tidsgrense_s": 120},
+  "codex": {"modell": "gpt-6.3-astra", "innsats": "medium", "autentisering": "abonnement", "tidsgrense_s": 120}
+}

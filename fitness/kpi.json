@@ -1,0 +1,8 @@
+{
+  "agentprover_bestatt": {
+    "verdi": 0,
+    "av": 36,
+    "kilde": "python3 -B evals/run.py kpi: unike beståtte av de 36 ekte Claude-prøvene fra én versjonsfestet kjøring (resultater.agent_kpi). Aldri svarstub; Codex-oppstarter rapporteres separat.",
+    "eier": "IRIS Engineer oppdaterer ved leveranse; kjøreren endrer ikke denne fila"
+  }
+}
