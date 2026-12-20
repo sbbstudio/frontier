@@ -35,7 +35,7 @@ Ved overtakelse trenger Rune å se hvor et svar kommer fra og hvem som kan avgj�
 
 «Fiktive data · lokal gjennomgang uten modell» gjelder hele visningen. Rollevalg og QA illustreres med lokale regler. Gjennomgangen sender ingenting, starter ingen klienter og gir ingen fagdom eller uttelling i KPI-en.
 
-[Intervjuversjonens krav og bevis](../intervjuversjon.md) er bevart. Tester og evalueringer er utsatt til den private arbeidsklonen er på plass. Ved senere kontroll er de viktigste tilfellene en gammel fane etter overtakelse, en fremmed lås med ukjent eierstatus, A1 etter QA og en godkjent plan i strid med M2. Uavhengig review og teknisk godkjenning gjenstår før merge.
+[Prøvekravene](../provekrav.md) er bevart. Da beslutningen ble tatt, var tester og evalueringer utsatt. Se [0023](0023-offentlig-kopi.md) for kontrollene i den offentlige kopien. Ved senere kontroll er de viktigste tilfellene en gammel fane etter overtakelse, en fremmed lås med ukjent eierstatus, A1 etter QA og en godkjent plan i strid med M2. Uavhengig review og teknisk godkjenning gjenstår før merge.
 
 ## Kilde
 

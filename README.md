@@ -10,6 +10,10 @@ Fiktive data · lokal gjennomgang uten modell &nbsp; / &nbsp; [Start lokalt](#sl
 
 ## Hva dette er
 
+**Finn riktig rolle.** Start med [Chief of Staff](agents/lbs-chief-of-staff/rolle.md) hvis oppdraget berører flere fag. [Rolleregisteret](AGENTS.md#register) viser hvem som kan ta hver del. I hver rollefil står mandat, grenser og hvilke spørsmål du må avgjøre selv.
+
+**Følg arbeidet.** Teamet deler fire rutiner for [planlegging](sops/planlegging.md), [utførelse](sops/utforelse.md), [kontroll](sops/kontroll.md) og [overlevering](sops/overlevering.md). [Prøvekravene](docs/provekrav.md) beskriver hva som må prøves separat med en modell.
+
 I Frontier LBS kan du følge en driftsovertakelse fra motstridende kilder til et kontrollert utkast. Du velger hvert steg. Lokale regler illustrerer hvordan teamet arbeider. Ingenting sendes.
 
 | Åpne | Hva du kan gjøre |
